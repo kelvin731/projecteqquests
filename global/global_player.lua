@@ -418,9 +418,53 @@ test_items = {
     [Class.BERSERKER]		= {38315, 38332}, -- Berserker
 }
  
+-- combat and casting skills raised by /testbuff (tradeskills and utility skills are left alone)
+local test_buff_skills = {
+    -- weapons
+    Skill.Blunt1H, Skill.Slashing1H, Skill.Piercing1H, Skill.Blunt2H, Skill.Slashing2H, Skill.Piercing2H,
+    Skill.HandtoHand, Skill.Archery, Skill.Throwing,
+    -- offense and defense
+    Skill.Offense, Skill.Defense, Skill.DualWield, Skill.DoubleAttack, Skill.TripleAttack,
+    Skill.Block, Skill.Dodge, Skill.Parry, Skill.Riposte,
+    -- combat abilities
+    Skill.Backstab, Skill.Bash, Skill.Kick, Skill.DragonPunch, Skill.EagleStrike, Skill.FlyingKick,
+    Skill.RoundKick, Skill.TigerClaw, Skill.Frenzy, Skill.Berserking, Skill.Disarm, Skill.Taunt,
+    Skill.Intimidation, Skill.FeignDeath, Skill.Mend, Skill.BindWound,
+    -- casting
+    Skill.Abjuration, Skill.Alteration, Skill.Conjuration, Skill.Divination, Skill.Evocation,
+    Skill.Channeling, Skill.Meditate,
+    -- bard songs
+    Skill.Singing, Skill.BrassInstruments, Skill.PercussionInstruments, Skill.StringedInstruments, Skill.WindInstruments,
+}
+
+local test_buff_specializations = {
+    Skill.SpecializeAbjure, Skill.SpecializeAlteration, Skill.SpecializeConjuration,
+    Skill.SpecializeDivination, Skill.SpecializeEvocation,
+}
+
+-- raises skills to the class cap for the current level, never lowers them
+local function train_test_buff_skills(client)
+    local function raise(skill_id, limit)
+        local cap = math.min(client:MaxSkill(skill_id), limit)
+        if client:GetRawSkill(skill_id) < cap then
+            client:SetSkill(skill_id, cap)
+        end
+    end
+
+    for _, skill_id in ipairs(test_buff_skills) do
+        raise(skill_id, math.huge)
+    end
+
+    -- only one specialization may pass 50, so stop there and let the player choose which
+    for _, skill_id in ipairs(test_buff_specializations) do
+        raise(skill_id, 50)
+    end
+end
+
 function event_test_buff(e)
     if (e.self:GetLevel() < 25) then
-        e.self:SetLevel(25)
+        e.self:SetLevel(25, true) -- true also sets experience to match the level
+        train_test_buff_skills(e.self)
         eq.scribe_spells(25,1)
         eq.train_discs(25,1)
         for class_id, v in pairs(test_items) do
