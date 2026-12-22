@@ -420,7 +420,7 @@ test_items = {
  
 function event_test_buff(e)
     if (e.self:GetLevel() < 25) then
-        e.self:SetLevel(25)
+        e.self:SetLevel(25, true) -- true also sets experience to match the level
         eq.scribe_spells(25,1)
         eq.train_discs(25,1)
         for class_id, v in pairs(test_items) do
