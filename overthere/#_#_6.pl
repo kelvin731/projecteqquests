@@ -10,5 +10,5 @@ sub EVENT_SPAWN
 
 sub EVENT_ENTER
 {
-	quest::movepc(96,3506.0,5702.5,4.6); # Zone: timorous
+	quest::movepc(96,3420.0,6075.0,7.7); # Zone: timorous
 }
