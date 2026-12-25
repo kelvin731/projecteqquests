@@ -1,4 +1,4 @@
-# Zone to Friona event
+# Zone to Firiona Vie: end of the Maidens_Voyage route (grid 28)
 # Zone: timorous
 # AngeloX
 
@@ -6,7 +6,7 @@ sub EVENT_SPAWN
 {
 	$x = $npc->GetX();
 	$y = $npc->GetY();
-	quest::set_proximity($x - 35, $x + 35, $y - 35, $y + 35);
+	quest::set_proximity($x - 480, $x + 480, $y - 480, $y + 480);
 }
 
 sub EVENT_ENTER
